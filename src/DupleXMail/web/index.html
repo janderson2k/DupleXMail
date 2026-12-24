@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DupleXMail</title><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="app.css"></head>
+<body>
+<div class="frame" id="frame">
+<div id="scroller">
+<header id="top"><button class="logo" id="tophome" aria-label="DupleXMail, home page"><span>Duple</span><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L21 3" stroke="#3DDC97"/><path d="M21 21L3 3" stroke="#4CB8FF"/></svg><span class="thin">Mail</span></button><button class="plain" id="topaccounts">Accounts</button><button class="plain" id="topabout">About</button></header>
+<div class="shell">
+<nav aria-label="Progress">
+  <div class="logo" role="img" aria-label="DupleXMail"><span>Duple</span><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L21 3" stroke="#3DDC97"/><path d="M21 21L3 3" stroke="#4CB8FF"/></svg><span class="thin">Mail</span></div>
+  <ol id="steps"></ol>
+  <div class="foot">
+    <div id="account" hidden><p><span id="wholabel">Signed in as</span><br><strong id="who"></strong></p><div id="leave"><button class="text" id="switch">Switch account</button><button class="text" id="signout">Sign out</button></div></div>
+    <button class="text" id="gohome">Home</button>
+    <button class="text" id="about">About</button>
+    <div class="from"><p class="mono">a project from</p><button class="logo small" data-link="https://fullduplextech.com" aria-label="FullDuplexTech.com, opens in your browser"><span>FullDuple</span><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L21 3" stroke="#3DDC97"/><path d="M21 21L3 3" stroke="#4CB8FF"/></svg><span class="thin">Tech</span></button></div>
+  </div>
+</nav>
+<main id="main" tabindex="-1"></main>
+</div>
+</div>
+<aside id="drawer" aria-label="Details" hidden>
+  <div class="dbar"><button class="btn small" id="toggle" aria-expanded="false" aria-controls="dbody">More details</button><span id="lastline" class="mono"></span><button class="btn small" id="side" hidden>Move to right</button></div>
+  <div id="dbody"><div id="inner">
+    <section class="feedbox"><div class="split"><h2>Live activity</h2><button class="btn small tab" id="problems" aria-pressed="false">Problems only</button><button class="btn small" id="copylog">Copy log</button></div><ol id="feed" class="mono" tabindex="0" aria-label="Live activity"></ol></section>
+    <section class="foldbox"><div class="split"><h2>Folders</h2></div><div id="folders" tabindex="0" role="group" aria-label="Folder progress"></div></section>
+  </div></div>
+</aside>
+</div>
+<dialog id="blocked" aria-labelledby="b-title">
+  <h2 id="b-title">Your antivirus blocked a message</h2>
+  <p>Security software on this PC won't let DupleXMail open its copy of this message. It may have something harmful in it.</p>
+  <dl class="box"><div><dt>Subject</dt><dd id="b-subject"></dd></div><div><dt>From</dt><dd id="b-from"></dd></div><div><dt>Received</dt><dd id="b-when"></dd></div><div><dt>Folder</dt><dd id="b-folder"></dd></div></dl>
+  <p>If you skip it, it's left out of your files and listed at the end. It stays in your Outlook mailbox.</p>
+  <div class="btns"><button class="btn pri" id="b-skip">Skip this message</button><button class="btn" id="b-all">Skip all blocked messages</button><button class="btn" id="b-pause">Pause</button></div>
+</dialog>
+<template id="i-up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 15V3M7 8l5-5 5 5"/></svg></template>
+<template id="i-down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12M7 10l5 5 5-5"/></svg></template>
+<script src="shared.js"></script>
+<script src="drawer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
